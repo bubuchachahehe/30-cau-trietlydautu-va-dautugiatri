@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc nghiệm Đầu tư – 30 câu (5 Phần)</title>
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-main: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-muted: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #111827;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      /* Accent tones kept clean & minimal */
+      --primary: #304639;
+      --primary-hover: #24362C;
+      --primary-soft: #EEF4F0;
+      --accent-dark: #5E1E1C;
+      --accent-dark-soft: #FDF2F2;
+
+      /* Standard easy-to-distinguish semantic colors */
+      --correct: #15803D;
+      --correct-bg: #F0FDF4;
+      --correct-border: #86EFAC;
+      --wrong: #B91C1C;
+      --wrong-bg: #FEF2F2;
+      --wrong-border: #FCA5A5;
+      --selected: #1D4ED8;
+      --selected-bg: #EFF6FF;
+      --selected-border: #93C5FD;
+      --bookmark: #D97706;
+      --bookmark-bg: #FFFBEB;
+
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .topbar {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      border-bottom: 3px solid var(--accent-dark);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      font-size: 12.5px;
+      color: #D7E3DC;
+      margin-top: 2px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #E8F0EB;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mode-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .mode-btn.active {
+      background: #FFFFFF;
+      color: var(--primary);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+      background-color: var(--bg-main);
+    }
+
+    /* Stats & Progress Bar */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-value.correct { color: var(--correct); }
+    .stat-value.wrong { color: var(--wrong); }
+    .stat-value.selected { color: var(--selected); }
+
+    .progress-wrap {
+      background: var(--bg-muted);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    /* Control / Filter Bar */
+    .controls {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    select, input[type="text"] {
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(48, 70, 57, 0.12);
+    }
+
+    input[type="text"].search-input {
+      min-width: 210px;
+      flex: 1;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .chip.wrong-chip.active {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #FFFFFF;
+    }
+
+    .toggle-btn, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-btn:hover, .btn:hover {
+      background: var(--bg-muted);
+    }
+
+    .toggle-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: #FFFFFF;
+      border-color: #FCA5A5;
+      color: var(--wrong);
+    }
+
+    .btn-danger:hover {
+      background: var(--wrong-bg);
+    }
+
+    .btn-submit {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.92;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .spacer {
+      flex: 1;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .main-content {
+      background: #FFFFFF;
+      min-width: 0;
+    }
+
+    /* Exam Banner */
+    .exam-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-dark);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .exam-banner.visible {
+      display: flex;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--accent-dark);
+      padding: 2px 8px;
+      background: var(--accent-dark-soft);
+      border-radius: 5px;
+    }
+
+    /* Question Card - pure white main content */
+    .question-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .question-card.is-correct {
+      border-color: var(--correct-border);
+    }
+
+    .question-card.is-wrong {
+      border-color: var(--wrong-border);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-number {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 9px;
+      border-radius: 5px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+    }
+
+    .badge-section {
+      background: #F1F5F9;
+      color: #334155;
+      border-color: #E2E8F0;
+    }
+
+    .badge-lv-nb {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border-color: #BFDBFE;
+    }
+
+    .badge-lv-th {
+      background: #FFFBEB;
+      color: #B45309;
+      border-color: #FDE68A;
+    }
+
+    .badge-lv-vd {
+      background: #F5F3FF;
+      color: #6D28D9;
+      border-color: #DDD6FE;
+    }
+
+    .badge-wrong-flag {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      border-radius: 5px;
+      padding: 3px 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .bookmark-btn.active {
+      background: var(--bookmark-bg);
+      border-color: #FCD34D;
+      color: #B45309;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #F8FAFC;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: #FFFFFF;
+      margin-top: 1px;
+    }
+
+    .opt-label {
+      flex: 1;
+    }
+
+    /* Option states */
+    .option-btn.selected {
+      background: var(--selected-bg);
+      border-color: var(--selected);
+    }
+
+    .option-btn.selected .opt-key {
+      background: var(--selected);
+      border-color: var(--selected);
+      color: #FFFFFF;
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: #14532D;
+    }
+
+    .option-btn.correct .opt-key {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #FFFFFF;
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: #7F1D1D;
+    }
+
+    .option-btn.wrong .opt-key {
+      background: var(--wrong);
+      border-color: var(--wrong);
+      color: #FFFFFF;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--correct);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .explanation-box.is-wrong {
+      border-left-color: var(--wrong);
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 13.5px;
+    }
+
+    .explanation-title.ok { color: var(--correct); }
+    .explanation-title.err { color: var(--wrong); }
+
+    .single-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .single-nav-center {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    kbd {
+      background: var(--bg-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: var(--text-secondary);
+    }
+
+    /* Sidebar Navigator */
+    .sidebar {
+      position: sticky;
+      top: 82px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .nav-dot {
+      position: relative;
+      height: 36px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+    }
+
+    .nav-dot:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-dot.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .nav-dot.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: var(--correct);
+    }
+
+    .nav-dot.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: var(--wrong);
+    }
+
+    .nav-dot.selected {
+      background: var(--selected-bg);
+      border-color: var(--selected);
+      color: var(--selected);
+    }
+
+    .nav-dot.bookmarked::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      background: var(--bookmark);
+      border-radius: 50%;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .swatch.correct { background: var(--correct-bg); border-color: var(--correct); }
+    .swatch.wrong { background: var(--wrong-bg); border-color: var(--wrong); }
+    .swatch.selected { background: var(--selected-bg); border-color: var(--selected); }
+    .swatch.bookmark { background: var(--bookmark); border-color: var(--bookmark); border-radius: 50%; }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+    }
+
+    .empty-state p {
+      margin-bottom: 12px;
+      font-size: 14.5px;
+    }
+
+    /* Summary Card / Result Panel */
+    .result-panel {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .result-panel.visible {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .result-score {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+    }
+
+    td.num, th.num {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F2937;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        order: -1;
+      }
+      .nav-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+      .stats-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 12px 12px 36px; }
+      .nav-grid { grid-template-columns: repeat(6, 1fr); }
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .question-card { padding: 15px; }
+      .q-text { font-size: 15px; }
+      .option-btn { font-size: 14px; padding: 10px 11px; }
+      .topbar h1 { font-size: 16px; }
+    }
+
+    @media print {
+      .topbar, .controls, .sidebar, .single-nav, .kbd-hint, .exam-banner, .toast {
+        display: none !important;
+      }
+      .workspace { display: block; }
+      .question-card { break-inside: avoid; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Trắc nghiệm Đầu tư – 30 câu hỏi</h1>
+        <p>5 chuyên đề · Phân loại Nhận biết / Thông hiểu / Vận dụng · Tự động lưu tiến độ</p>
+      </div>
+      <div class="mode-switch" role="tablist" aria-label="Chế độ làm bài">
+        <button class="mode-btn active" id="modePracticeBtn" type="button">Luyện tập</button>
+        <button class="mode-btn" id="modeExamBtn" type="button">Kiểm tra</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Stats Strip -->
+    <section class="stats-strip" aria-label="Thống kê nhanh">
+      <div class="stat-box">
+        <span class="stat-label">Đang hiển thị</span>
+        <span class="stat-value" id="statTotal">30</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Đã trả lời</span>
+        <span class="stat-value selected" id="statAnswered">0/30</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Đúng</span>
+        <span class="stat-value correct" id="statCorrect">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Sai</span>
+        <span class="stat-value wrong" id="statWrong">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Tỷ lệ chính xác</span>
+        <span class="stat-value" id="statAccuracy">0%</span>
+      </div>
+    </section>
+
+    <div class="progress-wrap" aria-label="Tiến độ hoàn thành">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Controls & Filters -->
+    <section class="controls" aria-label="Bộ lọc và tùy chọn">
+      <div class="control-row">
+        <div class="control-group" style="flex: 1; min-width: 240px;">
+          <label class="control-label" for="sectionFilter">Chuyên đề:</label>
+          <select id="sectionFilter" style="flex: 1; max-width: 420px;">
+            <option value="all">Tất cả chuyên đề (30 câu)</option>
+          </select>
+        </div>
+
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm từ khóa trong câu hỏi, đáp án, giải thích..." />
+
+        <button class="btn" id="resetFiltersBtn" type="button">Xóa bộ lọc</button>
+      </div>
+
+      <div class="control-row">
+        <div class="control-group">
+          <span class="control-label">Mức độ:</span>
+          <div class="chip-group" id="levelChips">
+            <button class="chip active" data-level="all" type="button">Tất cả</button>
+            <button class="chip" data-level="Nhận biết" type="button">Nhận biết (10)</button>
+            <button class="chip" data-level="Thông hiểu" type="button">Thông hiểu (10)</button>
+            <button class="chip" data-level="Vận dụng" type="button">Vận dụng (10)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="control-group">
+          <span class="control-label">Trạng thái:</span>
+          <div class="chip-group" id="statusChips">
+            <button class="chip active" data-status="all" type="button">Tất cả</button>
+            <button class="chip wrong-chip" data-status="wrong" type="button">Câu làm sai (<span id="wrongBankCount">0</span>)</button>
+            <button class="chip" data-status="unanswered" type="button">Chưa làm</button>
+            <button class="chip" data-status="bookmarked" type="button">Đã đánh dấu (<span id="bookmarkCount">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="control-group">
+          <button class="toggle-btn" id="viewModeBtn" type="button" title="Chuyển giữa xem từng câu và xem toàn bộ">Chế độ: Từng câu</button>
+          <button class="toggle-btn" id="shuffleQBtn" type="button">Đảo câu</button>
+          <button class="toggle-btn" id="shuffleOptBtn" type="button">Đảo đáp án</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Banner -->
+    <div class="exam-banner" id="examBanner">
+      <div>
+        <strong>Chế độ Kiểm tra:</strong> Chọn đáp án cho các câu đang hiển thị, sau đó bấm <strong>Nộp bài</strong> để xem điểm và giải thích.
+        <span style="margin-left: 8px; color: var(--text-muted); font-size: 13px;">Thời gian:</span>
+        <span class="timer-display" id="timerDisplay">00:00</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" id="examRestartBtn" type="button">Làm bài mới</button>
+        <button class="btn btn-submit" id="submitExamBtn" type="button">Nộp bài</button>
+      </div>
+    </div>
+
+    <!-- Exam Result Panel -->
+    <section class="result-panel" id="resultPanel">
+      <div class="result-header">
+        <div>
+          <div style="font-size:13px; color:var(--text-muted); font-weight:600;">KẾT QUẢ BÀI KIỂM TRA</div>
+          <div class="result-score" id="resultScoreText">0 / 30 (0%)</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="reviewWrongBtn" type="button">Lọc câu sai</button>
+          <button class="btn btn-primary" id="retakeExamBtn" type="button">Làm lại bài kiểm tra</button>
+        </div>
+      </div>
+      <div id="resultBreakdown"></div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <section class="main-content">
+        <div id="questionsContainer"></div>
+
+        <div class="single-nav" id="singleNav">
+          <button class="btn" id="prevBtn" type="button">← Câu trước</button>
+          <span class="single-nav-center" id="singleCounter">Câu 1 / 30</span>
+          <button class="btn btn-primary" id="nextBtn" type="button">Câu tiếp →</button>
+        </div>
+
+        <div class="kbd-hint" id="kbdHint">
+          Phím tắt (khi xem từng câu): <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>←</kbd> <kbd>→</kbd> chuyển câu · <kbd>M</kbd> đánh dấu
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Bảng điều hướng câu hỏi">
+        <div class="sidebar-title">
+          <span>Bảng câu hỏi</span>
+          <span id="sidebarCount" style="font-size:12px; color:var(--text-muted); font-weight:500;">30 câu</span>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch"></span>Chưa làm</div>
+          <div class="legend-item"><span class="swatch selected"></span>Đã chọn</div>
+          <div class="legend-item"><span class="swatch correct"></span>Đúng</div>
+          <div class="legend-item"><span class="swatch wrong"></span>Sai</div>
+          <div class="legend-item"><span class="swatch bookmark"></span>Đánh dấu</div>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn" id="openStatsBtn" type="button">Xem thống kê chi tiết</button>
+          <button class="btn" id="clearWrongBtn" type="button">Xóa danh sách câu sai</button>
+          <button class="btn btn-danger" id="resetProgressBtn" type="button">Đặt lại toàn bộ tiến độ</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Detailed Stats Modal -->
+  <div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="statsModalTitle">Thống kê chi tiết theo chuyên đề &amp; mức độ</h2>
+        <button class="btn" id="closeStatsBtn" type="button">Đóng</button>
+      </div>
+      <div id="statsModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "section": "Phần 1: Value Investing",
+    "sectionShort": "Phần 1",
+    "level": "Nhận biết",
+    "question": "Ba nguyên lý cốt lõi của đầu tư giá trị (Value Investing) là gì?",
+    "options": {
+      "A": "Giao dịch theo xu hướng, sử dụng đòn bẩy tối đa và đầu tư lướt sóng ngắn hạn",
+      "B": "Biên an toàn (margin of safety), định giá nội tại (intrinsic valuation) và tư duy ngược đám đông (contrarian thinking)",
+      "C": "Tăng trưởng doanh thu nhanh, chấp nhận định giá cao và xoay vòng danh mục liên tục",
+      "D": "Phân tích kỹ thuật, bắt đáy chu kỳ nợ và đa dạng hóa hoàn toàn theo chỉ số thị trường"
+    },
+    "answer": "B",
+    "explanation": "Đầu tư giá trị tập trung mua các cổ phiếu bị định giá thấp hơn giá trị nội tại dựa trên phân tích cơ bản, với ba nguyên lý cốt lõi là biên an toàn (margin of safety), định giá nội tại (intrinsic valuation) và tư duy ngược đám đông (contrarian thinking)."
+  },
+  {
+    "id": 2,
+    "section": "Phần 1: Value Investing",
+    "sectionShort": "Phần 1",
+    "level": "Nhận biết",
+    "question": "Hai phương pháp chính thường được dùng để ước tính giá trị nội tại (intrinsic value) trong đầu tư giá trị là gì?",
+    "options": {
+      "A": "Phân tích biểu đồ nến và chỉ báo tâm lý thị trường",
+      "B": "Chiết khấu dòng tiền (DCF) và định giá tài sản theo giá thanh lý bắt buộc",
+      "C": "Tính toán tốc độ tăng trưởng GDP và dự báo lạm phát ngắn hạn",
+      "D": "Phân tích dòng tiền chiết khấu (DCF) và kỹ thuật định giá so sánh như P/E, P/B"
+    },
+    "answer": "D",
+    "explanation": "Giá trị nội tại đại diện cho giá trị thực của tài sản dựa trên các yếu tố cơ bản thay vì giá thị trường, và được tính toán thông qua phân tích dòng tiền chiết khấu (DCF) hoặc các kỹ thuật định giá so sánh như tỷ số P/E, P/B."
+  },
+  {
+    "id": 3,
+    "section": "Phần 1: Value Investing",
+    "sectionShort": "Phần 1",
+    "level": "Thông hiểu",
+    "question": "Sự khác biệt trọng tâm về mục tiêu và khẩu vị rủi ro giữa đầu tư giá trị (value investing) và đầu tư tăng trưởng (growth investing) là gì?",
+    "options": {
+      "A": "Nhà đầu tư giá trị ưu tiên bảo toàn vốn dài hạn; nhà đầu tư tăng trưởng chấp nhận rủi ro cao hơn để đổi lấy tiềm năng sinh lời cao hơn từ các công ty tăng trưởng nhanh",
+      "B": "Nhà đầu tư giá trị chỉ mua cổ phiếu công nghệ mới nổi; nhà đầu tư tăng trưởng chỉ mua trái phiếu chính phủ để bảo toàn vốn",
+      "C": "Nhà đầu tư giá trị không quan tâm đến giá mua cổ phiếu; nhà đầu tư tăng trưởng luôn chọn cổ phiếu có P/E và P/B thấp nhất ngành",
+      "D": "Cả hai trường phái đều bỏ qua yếu tố cơ bản của doanh nghiệp và chỉ dựa vào biến động tâm lý thị trường ngắn hạn"
+    },
+    "answer": "A",
+    "explanation": "Đầu tư tăng trưởng tập trung vào các công ty được kỳ vọng tăng trưởng lợi nhuận hoặc doanh thu nhanh hơn đối thủ nên thường có mức định giá cao hơn. Trong khi nhà đầu tư giá trị ưu tiên bảo toàn vốn dài hạn, nhà đầu tư tăng trưởng sẵn sàng chấp nhận rủi ro cao hơn để tìm kiếm mức sinh lời tiềm năng cao hơn."
+  },
+  {
+    "id": 4,
+    "section": "Phần 1: Value Investing",
+    "sectionShort": "Phần 1",
+    "level": "Thông hiểu",
+    "question": "Tài chính hành vi (Behavioural finance) hỗ trợ cho chiến lược đầu tư giá trị thông qua cơ chế nào?",
+    "options": {
+      "A": "Chứng minh thị trường luôn định giá hoàn hảo mọi cổ phiếu ở mọi thời điểm",
+      "B": "Khuyến khích nhà đầu tư đi theo tâm lý đám đông để tối đa hóa lợi nhuận ngắn hạn",
+      "C": "Chỉ ra các thiên lệch như tâm lý bầy đàn, tự tin thái quá và nỗi sợ hãi gây ra định giá sai, tạo cơ hội cho nhà đầu tư giá trị mua cổ phiếu bị thị trường bỏ qua",
+      "D": "Loại bỏ hoàn toàn nhu cầu tính toán giá trị nội tại bằng cách thay thế bằng các chỉ báo vĩ mô"
+    },
+    "answer": "C",
+    "explanation": "Tài chính hành vi làm rõ các thiên lệch tâm lý như tâm lý bầy đàn (herd mentality), sự tự tin thái quá (overconfidence) và nỗi sợ hãi (fear) khiến cổ phiếu bị định giá sai. Nhà đầu tư giá trị tận dụng sự bất thường này bằng cách giữ kỷ luật, lý trí và mua vào các cổ phiếu bị định giá thấp do sự sợ hãi hoặc phản ứng thái quá của thị trường."
+  },
+  {
+    "id": 5,
+    "section": "Phần 1: Value Investing",
+    "sectionShort": "Phần 1",
+    "level": "Vận dụng",
+    "question": "Một nhà đầu tư mua cổ phiếu có thị giá thấp hơn giá trị sổ sách vì tin rằng cổ phiếu đang \"rẻ\". Tuy nhiên, doanh nghiệp này kinh doanh sa sút kéo dài và giá cổ phiếu tiếp tục bị thị trường định giá thấp trong nhiều năm. Rủi ro này được gọi là gì và cách khắc phục phù hợp nhất theo tinh thần đầu tư giá trị là gì?",
+    "options": {
+      "A": "Rủi ro định thời điểm thị trường; khắc phục bằng cách mua bán lướt sóng hàng tuần",
+      "B": "Bẫy giá trị (value trap); khắc phục bằng nghiên cứu kỹ lưỡng, đa dạng hóa và định kỳ đánh giá lại luận điểm đầu tư",
+      "C": "Rủi ro đòn bẩy quá mức; khắc phục bằng cách chuyển toàn bộ vốn sang cổ phiếu tăng trưởng công nghệ",
+      "D": "Thiên lệch tự tin thái quá; khắc phục bằng cách ngừng tính giá trị nội tại và mua theo chỉ số"
+    },
+    "answer": "B",
+    "explanation": "Ba rủi ro chính của đầu tư giá trị gồm bẫy giá trị (value traps — những cổ phiếu tiếp tục duy trì trạng thái bị định giá thấp), việc dựa vào ước tính giá trị nội tại thiếu chính xác và sai lệch thời điểm thị trường. Để giảm thiểu, nhà đầu tư cần nghiên cứu kỹ lưỡng, đa dạng hóa danh mục và định kỳ rà soát lại xem luận điểm đầu tư ban đầu còn hợp lý hay không."
+  },
+  {
+    "id": 6,
+    "section": "Phần 1: Value Investing",
+    "sectionShort": "Phần 1",
+    "level": "Vận dụng",
+    "question": "Trong giai đoạn bùng nổ kinh tế, thị trường tăng mạnh khiến hầu hết cổ phiếu đều giao dịch ở mức giá cao, kể cả các cổ phiếu công nghệ dẫn dắt. Theo phân tích về chu kỳ kinh tế, sự kiên nhẫn và tính ứng dụng trong kỷ nguyên cổ phiếu công nghệ, nhà đầu tư giá trị nên hành xử như thế nào?",
+    "options": {
+      "A": "Vội vàng bán toàn bộ danh mục hiện có để chạy theo nhóm cổ phiếu tăng trưởng nóng nhất",
+      "B": "Từ bỏ hẳn nguyên lý của Benjamin Graham vì đầu tư giá trị không thể áp dụng cho cổ phiếu công nghệ",
+      "C": "Chấp nhận bỏ qua biên an toàn và sử dụng chiến lược đầu tư giá trị thụ động để mua mọi mã công nghệ",
+      "D": "Kiên nhẫn chờ đợi vì trong giai đoạn bùng nổ rất khó tìm món hời, đồng thời theo dõi sự dịch chuyển tâm lý thị trường có thể tạo ra cơ hội định giá lại ngay cả ở cổ phiếu công nghệ"
+    },
+    "answer": "D",
+    "explanation": "Trong thời kỳ bùng nổ kinh tế, việc tìm kiếm cổ phiếu giá hời trở nên khó khăn hơn và đòi hỏi sự kiên nhẫn. Ngoài ra, dù cổ phiếu công nghệ thường mang đặc tính tăng trưởng, chúng vẫn trải qua các chu kỳ định giá quá cao và tạo ra cơ hội cho đầu tư giá trị khi tâm lý thị trường đảo chiều, miễn là giá trị nội tại được đánh giá đúng đắn."
+  },
+  {
+    "id": 7,
+    "section": "Phần 2: Warren Buffett’s Investing Style",
+    "sectionShort": "Phần 2",
+    "level": "Nhận biết",
+    "question": "Theo triết lý đầu tư của Warren Buffett, khái niệm \"con hào kinh tế\" (economic moat) dùng để chỉ điều gì?",
+    "options": {
+      "A": "Lợi thế cạnh tranh bền vững của doanh nghiệp như lòng trung thành thương hiệu, hiệu quả chi phí hoặc sở hữu trí tuệ",
+      "B": "Khoản dự trữ tiền mặt ngắn hạn dùng để phòng ngừa rủi ro suy thoái kinh tế",
+      "C": "Mức cổ tức tối thiểu hàng năm mà doanh nghiệp cam kết chi trả cho cổ đông phổ thông",
+      "D": "Chênh lệch giữa thị giá cổ phiếu và giá trị sổ sách của tài sản hữu hình"
+    },
+    "answer": "A",
+    "explanation": "Economic moat là lợi thế cạnh tranh bền vững của một công ty — chẳng hạn như sự trung thành với thương hiệu, hiệu quả chi phí hoặc tài sản sở hữu trí tuệ — giúp bảo vệ lợi nhuận và đảm bảo sự ổn định dài hạn."
+  },
+  {
+    "id": 8,
+    "section": "Phần 2: Warren Buffett’s Investing Style",
+    "sectionShort": "Phần 2",
+    "level": "Nhận biết",
+    "question": "Khái niệm \"vòng tròn năng lực\" (circle of competence) gắn liền với yếu tố nào trong quy trình ra quyết định của Warren Buffett?",
+    "options": {
+      "A": "Mua lại các cổ phiếu đang gặp khó khăn tài chính với giá rẻ bất kể ngành nghề",
+      "B": "Dự đoán chính xác thời điểm tạo đáy của thị trường chứng khoán",
+      "C": "Tập trung vào sự đơn giản, chỉ đầu tư vào những doanh nghiệp mà bản thân hiểu rõ và tránh các lĩnh vực phức tạp",
+      "D": "Sử dụng các mô hình giao dịch định lượng phức tạp để khai thác chênh lệch giá ngắn hạn"
+    },
+    "answer": "C",
+    "explanation": "Sự đơn giản giúp Buffett tập trung vào những doanh nghiệp mà ông hiểu rõ và tránh xa các lĩnh vực phức tạp, đảm bảo đưa ra quyết định có cơ sở thông tin và phù hợp với nguyên tắc bám sát vòng tròn năng lực."
+  },
+  {
+    "id": 9,
+    "section": "Phần 2: Warren Buffett’s Investing Style",
+    "sectionShort": "Phần 2",
+    "level": "Thông hiểu",
+    "question": "Phong cách đầu tư của Warren Buffett đã tiến hóa và khác biệt như thế nào so với người thầy Benjamin Graham?",
+    "options": {
+      "A": "Buffett từ bỏ hoàn toàn khái niệm giá trị nội tại và chỉ đầu tư theo đà tăng giá",
+      "B": "Buffett chỉ tập trung vào giao dịch ngắn hạn các cổ phiếu có thanh khoản cao",
+      "C": "Buffett chuyển sang đầu tư hoàn toàn vào các công ty khởi nghiệp chưa có doanh thu",
+      "D": "Buffett chuyển từ kiểu đầu tư \"mẩu xì gà\" (cigar-butt — mua cổ phiếu chiết khấu sâu) sang mua các doanh nghiệp chất lượng cao, có lợi thế cạnh tranh bền vững với mức giá hợp lý"
+    },
+    "answer": "D",
+    "explanation": "Dù cả hai đều nhấn mạnh giá trị nội tại và biên an toàn, Buffett đã phát triển triết lý của Graham bằng cách ưu tiên chất lượng doanh nghiệp và lợi thế cạnh tranh bền vững cho tăng trưởng dài hạn thay vì chỉ săn lùng các cổ phiếu giảm giá sâu. Ông chuyển từ phong cách cigar-butt của Graham sang mua các doanh nghiệp chất lượng cao ở mức giá hợp lý để thích ứng với thị trường thay đổi."
+  },
+  {
+    "id": 10,
+    "section": "Phần 2: Warren Buffett’s Investing Style",
+    "sectionShort": "Phần 2",
+    "level": "Thông hiểu",
+    "question": "Quan điểm của Warren Buffett về chính sách cổ tức và việc phân bổ lợi nhuận trong danh mục đầu tư là gì?",
+    "options": {
+      "A": "Chỉ đầu tư vào các công ty chi trả 100% lợi nhuận làm cổ tức tiền mặt hàng năm",
+      "B": "Đánh giá cao cổ tức như dấu hiệu của sự ổn định tài chính và dòng tiền đều đặn, nhưng tại Berkshire Hathaway ông thường tái đầu tư lợi nhuận để tạo hiệu ứng lãi kép",
+      "C": "Kiên quyết loại bỏ mọi công ty trả cổ tức khỏi danh mục vì cho rằng cổ tức làm giảm giá trị nội tại",
+      "D": "Luôn bán cổ phiếu ngay sau ngày chốt quyền nhận cổ tức để tránh biến động thị trường"
+    },
+    "answer": "B",
+    "explanation": "Buffett đánh giá cao cổ tức như một tín hiệu về sự ổn định tài chính và dòng tiền nhất quán ở các công ty ông đầu tư, nhưng trong nội bộ Berkshire Hathaway ông thường giữ lại và tái đầu tư lợi nhuận để tận dụng tăng trưởng kép."
+  },
+  {
+    "id": 11,
+    "section": "Phần 2: Warren Buffett’s Investing Style",
+    "sectionShort": "Phần 2",
+    "level": "Vận dụng",
+    "question": "Một doanh nghiệp có sản phẩm tiêu dùng quen thuộc, mô hình kinh doanh đơn giản dễ hiểu, ban lãnh đạo trung thực và nắm giữ mạng lưới phân phối độc quyền giúp duy trì biên lợi nhuận ổn định nhiều năm. Tuy nhiên, giá cổ phiếu hiện tại đang cao hơn ước tính giá trị nội tại của nhà phân tích. Nếu áp dụng đúng cách Buffett cân bằng giữa giá trị nội tại và biên an toàn, nhà phân tích nên làm gì?",
+    "options": {
+      "A": "Chưa mua ở mức giá hiện tại mà chờ đợi mức giá thấp hơn hẳn giá trị nội tại để đảm bảo biên an toàn, giúp giảm rủi ro giảm giá và tối đa hóa tiềm năng tăng trưởng",
+      "B": "Mua ngay lập tức vì Buffett khuyến khích mua doanh nghiệp chất lượng ở bất kỳ mức giá nào",
+      "C": "Chỉ mua một lượng nhỏ để lướt sóng ngắn hạn rồi bán ra trước khi thị trường điều chỉnh",
+      "D": "Yêu cầu doanh nghiệp tăng tỷ lệ nợ vay để đẩy nhanh tốc độ tăng trưởng EPS ngắn hạn"
+    },
+    "answer": "A",
+    "explanation": "Buffett tính toán giá trị nội tại thông qua phân tích chi tiết và luôn đảm bảo biên an toàn bằng cách mua cổ phiếu ở mức giá thấp hơn rõ rệt so với giá trị nội tại nhằm giảm thiểu rủi ro thua lỗ và tối đa hóa tiềm năng sinh lời."
+  },
+  {
+    "id": 12,
+    "section": "Phần 2: Warren Buffett’s Investing Style",
+    "sectionShort": "Phần 2",
+    "level": "Vận dụng",
+    "question": "Thị trường chứng khoán vừa giảm điểm mạnh do lo ngại bất ổn vĩ mô ngắn hạn. Một nhà đầu tư muốn áp dụng phong cách của Warren Buffett đứng trước hai lựa chọn: (1) giữ tiền mặt chờ dự báo chính xác đáy thị trường, hoặc (2) mua cổ phần một doanh nghiệp chất lượng cao có ban lãnh đạo gắn kết lợi ích cổ đông đang giao dịch dưới giá trị nội tại. Lựa chọn nào phù hợp với triết lý của Buffett và vì sao?",
+    "options": {
+      "A": "Lựa chọn (1), vì Buffett luôn ưu tiên định thời điểm thị trường (market timing) để tối ưu giá vốn",
+      "B": "Lựa chọn (1), vì Buffett tránh nắm giữ cổ phiếu dài hạn khi thị trường có biến động",
+      "C": "Lựa chọn (2), vì Buffett không ủng hộ việc định thời điểm thị trường và đầu cơ, mà tập trung mua doanh nghiệp chất lượng theo giá trị thực và nắm giữ dài hạn để hưởng lãi kép",
+      "D": "Không lựa chọn nào, vì Buffett chỉ đầu tư khi ban lãnh đạo doanh nghiệp thay đổi chiến lược kinh doanh mỗi quý"
+    },
+    "answer": "C",
+    "explanation": "Buffett không khuyến khích việc định thời điểm thị trường (market timing) và hành vi đầu cơ, thay vào đó ủng hộ đầu tư nhất quán, có kỷ luật vào các doanh nghiệp chất lượng bất kể điều kiện thị trường. Ông ưu tiên tư duy dài hạn để sức mạnh lãi kép tối đa hóa lợi nhuận và bảo vệ danh mục trước biến động thị trường, đồng thời coi trọng ban lãnh đạo trung thực, phân bổ vốn hiệu quả và gắn kết lợi ích với cổ đông."
+  },
+  {
+    "id": 13,
+    "section": "Phần 3: Private Equity",
+    "sectionShort": "Phần 3",
+    "level": "Nhận biết",
+    "question": "Trong cấu trúc của một quỹ Private Equity (PE), vai trò của Limited Partners (LPs) và General Partners (GPs) được phân định như thế nào?",
+    "options": {
+      "A": "LPs trực tiếp điều hành các công ty mục tiêu; GPs chỉ góp vốn và không tham gia quyết định đầu tư",
+      "B": "Cả LPs và GPs đều là các ngân hàng thương mại cung cấp vốn vay có tài sản đảm bảo",
+      "C": "GPs chịu trách nhiệm pháp lý hữu hạn và chỉ nhận cổ tức; LPs quản lý danh mục hàng ngày",
+      "D": "LPs là các nhà đầu tư tổ chức góp vốn với trách nhiệm hữu hạn; GPs quản lý quỹ, ra quyết định đầu tư và giám sát các công ty trong danh mục"
+    },
+    "answer": "D",
+    "explanation": "Trong quỹ Private Equity, Limited Partners (LPs) là các nhà đầu tư tổ chức (như quỹ hưu trí) đóng vai trò cung cấp vốn và có trách nhiệm hữu hạn, còn General Partners (GPs) trực tiếp quản lý quỹ, đưa ra quyết định đầu tư và giám sát các công ty trong danh mục."
+  },
+  {
+    "id": 14,
+    "section": "Phần 3: Private Equity",
+    "sectionShort": "Phần 3",
+    "level": "Nhận biết",
+    "question": "Ba chiến lược thoái vốn (exit strategies) phổ biến nhất đối với các khoản đầu tư Private Equity là gì?",
+    "options": {
+      "A": "Trả cổ tức đặc biệt, mua lại cổ phiếu quỹ và phát hành trái phiếu chuyển đổi",
+      "B": "Phát hành cổ phiếu lần đầu ra công chúng (IPO), bán cho nhà đầu tư chiến lược (Strategic Buyer) và bán cho một quỹ PE khác (Secondary Buyout)",
+      "C": "Thanh lý tài sản cố định, chuyển đổi nợ thành vốn cổ phần và sáp nhập ngược qua ngân hàng thương mại",
+      "D": "Niêm yết trái phiếu doanh nghiệp, tách công ty con và bán cổ phần ưu đãi cho nhân viên"
+    },
+    "answer": "B",
+    "explanation": "Ba chiến lược thoái vốn phổ biến của Private Equity gồm: IPO (niêm yết trên sàn công khai để đạt định giá cao hơn), bán cho nhà đầu tư chiến lược (doanh nghiệp cùng ngành tìm kiếm cộng hưởng synergy) và Secondary Buyout (bán lại cho một quỹ PE khác)."
+  },
+  {
+    "id": 15,
+    "section": "Phần 3: Private Equity",
+    "sectionShort": "Phần 3",
+    "level": "Thông hiểu",
+    "question": "Tại sao chỉ số EBITDA lại giữ vai trò đặc biệt quan trọng khi các quỹ Private Equity thẩm định và định giá công ty mục tiêu?",
+    "options": {
+      "A": "Vì EBITDA phản ánh khả năng sinh lời từ hoạt động kinh doanh cốt lõi mà không bị chi phối bởi cấu trúc tài chính, thuế và các chi phí phi hoạt động, giúp đánh giá giá trị và khả năng trả nợ",
+      "B": "Vì EBITDA đo lường trực tiếp tỷ suất sinh lời nội bộ hàng năm có tính đến thời điểm dòng tiền cho các LPs",
+      "C": "Vì EBITDA luôn bằng với dòng tiền tự do (FCF) của doanh nghiệp trong mọi ngành nghề",
+      "D": "Vì EBITDA giúp loại bỏ toàn bộ rủi ro tập trung ngành trong danh mục đầu tư của quỹ"
+    },
+    "answer": "A",
+    "explanation": "EBITDA cho thấy khả năng sinh lời hoạt động mà không chịu tác động của chi phí tài chính, thuế hay các khoản mục phi hoạt động, do đó trở thành thước đo then chốt để định giá doanh nghiệp và đánh giá năng lực trả nợ."
+  },
+  {
+    "id": 16,
+    "section": "Phần 3: Private Equity",
+    "sectionShort": "Phần 3",
+    "level": "Thông hiểu",
+    "question": "Sự khác biệt cơ bản giữa chiến lược Growth Equity và chiến lược Buyouts trong Private Equity nằm ở đâu?",
+    "options": {
+      "A": "Growth Equity thâu tóm quyền kiểm soát đa số ở ngành trưởng thành; Buyouts chỉ mua cổ phần thiểu số ở startup mới thành lập",
+      "B": "Cả hai chiến lược đều chỉ đầu tư vào các công ty đang bên bờ vực phá sản và không tham gia quản trị",
+      "C": "Growth Equity tập trung vào cổ phần thiểu số tại các công ty đang mở rộng (như công nghệ, y tế); Buyouts nắm quyền sở hữu đa số và kiểm soát vận hành tại các ngành trưởng thành (như sản xuất)",
+      "D": "Growth Equity luôn dùng đòn bẩy nợ tối đa để mua đứt; Buyouts hoàn toàn không sử dụng nợ vay trong các thương vụ"
+    },
+    "answer": "C",
+    "explanation": "Growth Equity hướng đến tỷ lệ sở hữu thiểu số tại các doanh nghiệp đang tăng trưởng (như công nghệ, chăm sóc sức khỏe), trong khi Buyouts nắm quyền sở hữu đa số và trực tiếp kiểm soát hoạt động tại các ngành đã trưởng thành (như sản xuất công nghiệp)."
+  },
+  {
+    "id": 17,
+    "section": "Phần 3: Private Equity",
+    "sectionShort": "Phần 3",
+    "level": "Vận dụng",
+    "question": "Một quỹ PE mua lại một công ty bán lẻ truyền thống bằng tỷ lệ nợ vay rất cao nhằm khuếch đại tỷ suất sinh lời trên vốn chủ sở hữu. Khi nền kinh tế bước vào suy thoái và lãi suất tăng mạnh, thương vụ này đối mặt với hai hệ quả trực tiếp nào?",
+    "options": {
+      "A": "Chi phí đi vay giảm xuống và khả năng mở rộng quy mô (scalability) của chuỗi bán lẻ tăng vọt",
+      "B": "Rủi ro tập trung biến mất hoàn toàn và các kênh thoái vốn qua IPO trở nên thuận lợi hơn bao giờ hết",
+      "C": "Chỉ số MOIC tăng gấp đôi nhờ áp lực lạm phát làm tăng sức mua của người tiêu dùng",
+      "D": "Chi phí lãi vay tăng làm giảm tỷ suất sinh lời sử dụng đòn bẩy, đồng thời đòn bẩy quá cao có thể đẩy doanh nghiệp vào tình trạng kiệt quệ tài chính (financial distress)"
+    },
+    "answer": "D",
+    "explanation": "Dù đòn bẩy nợ giúp khuếch đại lợi nhuận nhờ giảm lượng vốn chủ sở hữu cần bỏ ra, việc vay nợ quá mức (over-leverage) dễ dẫn đến kiệt quệ tài chính khi kinh tế suy thoái hoặc doanh nghiệp hoạt động kém hiệu quả. Bên cạnh đó, lãi suất tăng làm đội chi phí vay vốn và làm giảm tỷ suất sinh lời trên các thương vụ dùng đòn bẩy."
+  },
+  {
+    "id": 18,
+    "section": "Phần 3: Private Equity",
+    "sectionShort": "Phần 3",
+    "level": "Vận dụng",
+    "question": "Trong bối cảnh suy thoái kinh tế khiến thị trường IPO đóng băng và các đối thủ chiến lược hạn chế mua bán sáp nhập (M&A), một quỹ PE đang đến cuối vòng đời quỹ (năm thứ 8) nhưng vẫn chưa thoái vốn được công ty mục tiêu. Giải pháp phù hợp nhất theo thông lệ Private Equity là gì?",
+    "options": {
+      "A": "Bắt buộc niêm yết IPO bằng mọi giá dù mức định giá trên thị trường đang sụt giảm nghiêm trọng",
+      "B": "Cân nhắc phương án Secondary Buyout (bán lại cho quỹ PE khác) hoặc kéo dài thời gian nắm giữ (extend hold periods) kết hợp cải thiện hiệu quả vận hành",
+      "C": "Yêu cầu các LPs góp thêm vốn không giới hạn để chuyển đổi công ty sang mô hình đầu tư hạt giống",
+      "D": "Cắt giảm toàn bộ nhân sự và phớt lờ các tiêu chuẩn ESG để tối đa hóa lợi nhuận kế toán trong 1 quý"
+    },
+    "answer": "B",
+    "explanation": "Khi suy thoái kinh tế làm giảm sự quan tâm của người mua và kéo định giá đi xuống, cơ hội thoái vốn qua IPO và M&A bị thu hẹp; khi đó, secondary buyouts hoặc kéo dài thời gian nắm giữ trở thành các giải pháp thay thế khả thi. Đồng thời, các quỹ PE uy tín chú trọng chiến lược tạo giá trị vận hành và các yếu tố ESG thay vì chạy theo lợi nhuận ngắn hạn gây hệ quả đạo đức."
+  },
+  {
+    "id": 19,
+    "section": "Phần 4: Venture Capital",
+    "sectionShort": "Phần 4",
+    "level": "Nhận biết",
+    "question": "Theo tóm tắt bài giảng, ba đặc điểm cốt lõi của Vốn đầu tư mạo hiểm (Venture Capital – VC) là gì?",
+    "options": {
+      "A": "Cho vay thế chấp tài sản cố định, giải ngân một lần duy nhất và không tham gia quản trị",
+      "B": "Đầu tư vào doanh nghiệp đã niêm yết ổn định, rủi ro thấp và hưởng cổ tức cố định",
+      "C": "Rủi ro cao – lợi nhuận lớn, đầu tư theo các giai đoạn phát triển (seed, Series A, B...) và tham gia tích cực hỗ trợ chiến lược/cố vấn cho startup",
+      "D": "Chỉ huy động vốn từ ngân hàng trung ương và bắt buộc thoái vốn trong vòng dưới 6 tháng"
+    },
+    "answer": "C",
+    "explanation": "VC là hình thức tài trợ vốn cổ phần tư nhân cho các công ty giai đoạn đầu có tiềm năng tăng trưởng cao, nổi bật với 3 đặc điểm: (1) rủi ro cao – phần thưởng lớn, (2) đầu tư theo từng giai đoạn gắn với cột mốc phát triển (seed, Series A, B...), và (3) tham gia tích cực thông qua định hướng chiến lược, kết nối ngành và cố vấn."
+  },
+  {
+    "id": 20,
+    "section": "Phần 4: Venture Capital",
+    "sectionShort": "Phần 4",
+    "level": "Nhận biết",
+    "question": "Nhóm nhà đầu tư nào đóng vai trò là bộ phận đầu tư của các tập đoàn lớn, rót vốn vào các startup phù hợp với mục tiêu chiến lược của tập đoàn?",
+    "options": {
+      "A": "Corporate VCs (Quỹ đầu tư mạo hiểm doanh nghiệp)",
+      "B": "Angel Investors (Nhà đầu tư thiên thần)",
+      "C": "Crowdfunding Platforms (Nền tảng gọi vốn cộng đồng)",
+      "D": "Early-Stage VCs (Quỹ VC giai đoạn đầu độc lập)"
+    },
+    "answer": "A",
+    "explanation": "Trong hệ sinh thái nhà đầu tư VC, Corporate VCs là nhánh đầu tư của các tập đoàn lớn nhằm đầu tư vào các startup phù hợp với mục tiêu chiến lược của tập đoàn. (Angel Investors là cá nhân đầu tư ở giai đoạn sớm nhất; Early-Stage VCs là tổ chức chuyên vòng seed/Series A; Crowdfunding Platforms huy động vốn nhỏ từ số đông cá nhân.)"
+  },
+  {
+    "id": 21,
+    "section": "Phần 4: Venture Capital",
+    "sectionShort": "Phần 4",
+    "level": "Thông hiểu",
+    "question": "Vì sao yếu tố khả năng mở rộng (scalability) và quy mô thị trường mục tiêu lại nằm trong nhóm tiêu chí hàng đầu thuộc \"khẩu vị\" của các quỹ VC?",
+    "options": {
+      "A": "Vì các quỹ VC chỉ cần startup duy trì quy mô nhỏ ổn định tại thị trường địa phương",
+      "B": "Vì khả năng mở rộng giúp startup giảm nhu cầu gọi vốn qua các vòng Series A, B và không cần thoái vốn",
+      "C": "Vì mô hình kinh doanh có khả năng mở rộng đảm bảo sản phẩm không cần bất kỳ sự khác biệt hóa nào",
+      "D": "Vì thị trường lớn, đang tăng trưởng kết hợp mô hình dễ mở rộng hứa hẹn tạo ra tỷ suất sinh lời khổng lồ đủ bù đắp rủi ro cao"
+    },
+    "answer": "D",
+    "explanation": "Các quỹ VC tìm kiếm startup hoạt động trong các thị trường lớn, tăng trưởng tốt với mô hình kinh doanh có khả năng mở rộng vì những đặc điểm này hứa hẹn mang lại lợi nhuận đầu tư vượt trội. Bên cạnh đó, VC còn đánh giá cao năng lực đội ngũ sáng lập, sự khác biệt sản phẩm (lợi thế cạnh tranh) và tiềm năng thoái vốn rõ ràng."
+  },
+  {
+    "id": 22,
+    "section": "Phần 4: Venture Capital",
+    "sectionShort": "Phần 4",
+    "level": "Thông hiểu",
+    "question": "Sự khác biệt về mục tiêu sử dụng vốn giữa vòng Seed Round và vòng Series B trong lộ trình gọi vốn startup là gì?",
+    "options": {
+      "A": "Seed Round dùng để chuẩn bị niêm yết IPO toàn cầu; Series B dùng để xây dựng ý tưởng ban đầu trên giấy",
+      "B": "Seed Round dùng để phát triển nguyên mẫu (prototype) hoặc kiểm chứng ý tưởng kinh doanh; Series B dành cho startup đã có product-market fit và cần vốn mở rộng vận hành (tuyển thêm nhân sự, mở rộng thị trường mới)",
+      "C": "Seed Round chỉ có các quỹ Private Equity lớn tham gia; Series B chỉ có nhà đầu tư cá nhân qua crowdfunding",
+      "D": "Không có sự khác biệt vì cả hai vòng đều phục vụ mục tiêu hợp nhất các công ty trưởng thành"
+    },
+    "answer": "B",
+    "explanation": "Seed Round là giai đoạn đầu tư đáng kể đầu tiên nhằm phát triển nguyên mẫu hoặc kiểm chứng ý tưởng kinh doanh (thường có sự tham gia của angel investors, early-stage VCs, crowdfunding). Trong khi đó, tại vòng Series B, startup đã xác lập được product-market fit và tìm kiếm vốn để mở rộng quy mô hoạt động như tuyển dụng thêm nhân sự hoặc tiến vào thị trường mới."
+  },
+  {
+    "id": 23,
+    "section": "Phần 4: Venture Capital",
+    "sectionShort": "Phần 4",
+    "level": "Vận dụng",
+    "question": "Một startup công nghệ tài chính (fintech) đã hoàn thiện sản phẩm, chứng minh được product-market fit với lượng khách hàng tăng nhanh và hiện muốn huy động vốn để mở rộng sang các thị trường quốc tế mới cũng như chuẩn bị cho kế hoạch IPO trong vài năm tới. Hai nguồn vốn nào trong hệ sinh thái VC phù hợp nhất với giai đoạn này của startup?",
+    "options": {
+      "A": "Angel Investors và Crowdfunding Platforms",
+      "B": "Chỉ vay vốn từ các quỹ phòng hộ chuyên chiến lược Relative Value",
+      "C": "Growth Equity Investors và Private Equity Firms (tham gia ở các vòng Series C / Growth and Late-Stage Funding)",
+      "D": "Chỉ dừng ở Seed Round để tránh pha loãng quyền sở hữu của nhà sáng lập"
+    },
+    "answer": "C",
+    "explanation": "Các vòng Series C and Beyond và Growth and Late-Stage Funding hướng tới các startup trưởng thành muốn mở rộng toàn cầu hoặc chuẩn bị IPO/M&A. Nhóm nhà đầu tư phù hợp cho giai đoạn này là Growth Equity Investors (tập trung startup giai đoạn muộn cần vốn mở rộng vận hành hoặc chuẩn bị niêm yết công khai) và các Private Equity Firms tham gia vòng muộn."
+  },
+  {
+    "id": 24,
+    "section": "Phần 4: Venture Capital",
+    "sectionShort": "Phần 4",
+    "level": "Vận dụng",
+    "question": "Một nhóm sáng lập trình bày dự án startup trước quỹ VC: sản phẩm có ý tưởng hay nhưng dễ bị sao chép, quy mô thị trường ngách rất hẹp và cả nhóm chưa có kinh nghiệm thực thi, cũng chưa hình dung được cách thoái vốn. Dựa trên 4 tiêu chí khẩu vị đầu tư của VC, dự án này khả năng cao bị từ chối vì thiếu hụt những yếu tố nào?",
+    "options": {
+      "A": "Thiếu đồng thời cả 4 yếu tố: quy mô thị trường & khả năng mở rộng, năng lực đội ngũ sáng lập, sự khác biệt sản phẩm khó sao chép và tiềm năng thoái vốn",
+      "B": "Chỉ thiếu yếu tố tài sản thế chấp hữu hình và báo cáo tài chính kiểm toán 10 năm",
+      "C": "Chỉ thiếu sự bảo lãnh của ngân hàng trung ương và chính sách chia cổ tức hàng quý",
+      "D": "Dự án không bị từ chối vì VC luôn đầu tư vào mọi ý tưởng hay bất kể thị trường hay đội ngũ"
+    },
+    "answer": "A",
+    "explanation": "Quyết định đầu tư của VC dựa trên 4 trụ cột: (1) Scalability and Market Size (thị trường lớn, dễ mở rộng), (2) Team Expertise (đội ngũ sáng lập có tầm nhìn và năng lực thực thi), (3) Product Differentiation (sản phẩm độc đáo, có khả năng phòng thủ trước đối thủ), và (4) Potential for Exits (khả năng thoái vốn qua IPO hoặc M&A). Dự án trên đều yếu ở cả 4 tiêu chí này."
+  },
+  {
+    "id": 25,
+    "section": "Phần 5: Ray Dalio – How the Economic Machine Works",
+    "sectionShort": "Phần 5",
+    "level": "Nhận biết",
+    "question": "Theo mô hình của Ray Dalio, cỗ máy kinh tế vận hành dựa trên sự tương tác của ba thành phần chính nào?",
+    "options": {
+      "A": "Chính sách tài khóa, chính sách tỷ giá và cán cân thương mại",
+      "B": "Chỉ báo dẫn dắt, chỉ báo trùng hợp và chỉ báo trễ",
+      "C": "Đầu tư giá trị, đầu tư tăng trưởng và đầu tư thay thế",
+      "D": "Tăng trưởng năng suất (productivity growth), chu kỳ nợ ngắn hạn (short-term debt cycle) và chu kỳ nợ dài hạn (long-term debt cycle)"
+    },
+    "answer": "D",
+    "explanation": "Mô hình của Ray Dalio ví nền kinh tế như một cỗ máy gồm ba thành phần chính tương tác với nhau theo thời gian: tăng trưởng năng suất, chu kỳ nợ ngắn hạn và chu kỳ nợ dài hạn."
+  },
+  {
+    "id": 26,
+    "section": "Phần 5: Ray Dalio – How the Economic Machine Works",
+    "sectionShort": "Phần 5",
+    "level": "Nhận biết",
+    "question": "Trong khung phân tích của Ray Dalio, chu kỳ nợ ngắn hạn (short-term debt cycle) thường kéo dài khoảng bao lâu và do yếu tố nào dẫn dắt?",
+    "options": {
+      "A": "Kéo dài 20–30 năm, do biến động nhân khẩu học dẫn dắt",
+      "B": "Kéo dài khoảng 5–8 năm, gắn với hoạt động vay mượn – chi tiêu và giảm đòn bẩy dưới sự điều tiết lãi suất của ngân hàng trung ương",
+      "C": "Kéo dài dưới 1 năm, chỉ do biến động giá hàng hóa nông sản dẫn dắt",
+      "D": "Kéo dài cố định 50 năm, chỉ xảy ra khi chính phủ xóa nợ hoàn toàn"
+    },
+    "answer": "B",
+    "explanation": "Chu kỳ nợ ngắn hạn (còn gọi là chu kỳ kinh doanh) kéo dài khoảng 5–8 năm, bao gồm giai đoạn vay và chi tiêu khi kinh tế đi lên và giai đoạn giảm đòn bẩy (deleveraging) khi suy giảm, được điều tiết bởi chính sách lãi suất của ngân hàng trung ương."
+  },
+  {
+    "id": 27,
+    "section": "Phần 5: Ray Dalio – How the Economic Machine Works",
+    "sectionShort": "Phần 5",
+    "level": "Thông hiểu",
+    "question": "Vì sao năng suất (productivity) lại được Ray Dalio xem là động lực chính của tăng trưởng kinh tế dài hạn thay vì tín dụng?",
+    "options": {
+      "A": "Vì tín dụng không bao giờ giúp tăng chi tiêu trong ngắn hạn",
+      "B": "Vì năng suất có thể tăng vọt gấp đôi mỗi năm nhờ ngân hàng trung ương in tiền",
+      "C": "Vì năng suất phản ánh hiệu quả sản xuất hàng hóa/dịch vụ tăng trưởng chậm nhưng bền vững theo thời gian, trong khi tín dụng chỉ giúp chi tiêu vượt thu nhập trong ngắn hạn và tạo gánh nặng nợ nếu lạm dụng",
+      "D": "Vì năng suất chỉ phụ thuộc vào việc cắt giảm chi tiêu công và thắt chặt tiền tệ"
+    },
+    "answer": "C",
+    "explanation": "Năng suất — tức mức độ hiệu quả trong sản xuất hàng hóa và dịch vụ — tăng trưởng chậm nhưng ổn định theo thời gian và là động lực chủ chốt của tăng trưởng dài hạn. Ngược lại, tín dụng cho phép chi tiêu vượt thu nhập để thúc đẩy kinh tế trong ngắn hạn, nhưng tín dụng quá mức sẽ tạo ra mức nợ không bền vững và gây bất ổn kinh tế."
+  },
+  {
+    "id": 28,
+    "section": "Phần 5: Ray Dalio – How the Economic Machine Works",
+    "sectionShort": "Phần 5",
+    "level": "Thông hiểu",
+    "question": "Điểm khác biệt giữa quá trình giảm đòn bẩy (deleveraging) và một cuộc suy thoái thông thường (typical recession) là gì?",
+    "options": {
+      "A": "Giảm đòn bẩy xảy ra khi mức nợ phải cắt giảm qua trả nợ, tái cấu trúc hoặc vỡ nợ, đòi hỏi các điều chỉnh kinh tế sâu rộng và có thể kéo dài hơn nhiều nếu không được quản lý đúng cách",
+      "B": "Giảm đòn bẩy chỉ kéo dài vài tuần và tự động kết thúc ngay khi lãi suất giảm nhẹ 0,25%",
+      "C": "Suy thoái thông thường luôn dẫn đến xóa bỏ hoàn toàn ngân hàng trung ương, còn giảm đòn bẩy thì không",
+      "D": "Không có sự khác biệt nào giữa hai khái niệm vì cả hai đều chỉ diễn ra trong chu kỳ nợ ngắn hạn 5–8 năm"
+    },
+    "answer": "A",
+    "explanation": "Deleveraging diễn ra khi mức nợ được kéo giảm thông qua việc trả nợ, tái cấu trúc nợ hoặc vỡ nợ (defaults). Khác với một cuộc suy thoái thông thường, giảm đòn bẩy đòi hỏi những điều chỉnh kinh tế mang tính hệ thống rất lớn và có thể kéo dài hơn nhiều nếu không được xử lý hợp lý."
+  },
+  {
+    "id": 29,
+    "section": "Phần 5: Ray Dalio – How the Economic Machine Works",
+    "sectionShort": "Phần 5",
+    "level": "Vận dụng",
+    "question": "Trong nhiều thập kỷ liên tiếp, một nền kinh tế liên tục duy trì mức chi tiêu vượt quá thu nhập, khiến tổng dư nợ tăng nhanh hơn tốc độ tăng thu nhập của người dân và doanh nghiệp. Theo mô hình Ray Dalio, hệ quả tất yếu dẫn đến điều gì và có những cách xử lý nào?",
+    "options": {
+      "A": "Nền kinh tế bước vào trạng thái tăng trưởng năng suất vĩnh viễn mà không cần điều chỉnh",
+      "B": "Ngân hàng trung ương chỉ cần tăng lãi suất nhẹ trong 1 quý là toàn bộ nợ tự động biến mất",
+      "C": "Tạo ra một chu kỳ nợ ngắn hạn mới kéo dài 1 năm và được giải quyết bằng cách khuyến khích vay tiêu dùng nhiều hơn",
+      "D": "Hình thành chu kỳ nợ dài hạn với gánh nặng nợ quá mức, buộc phải bước vào giai đoạn giảm đòn bẩy thông qua thắt lưng buộc bụng (austerity), tái cấu trúc nợ hoặc lạm phát tiền tệ"
+    },
+    "answer": "D",
+    "explanation": "Chu kỳ nợ dài hạn xuất hiện khi mức nợ tăng nhanh hơn thu nhập qua nhiều thập kỷ, tích tụ thành gánh nặng nợ quá mức và cuối cùng buộc nền kinh tế phải giảm đòn bẩy thông qua thắt lưng buộc bụng (austerity), tái cấu trúc nợ (debt restructuring) hoặc lạm phát tiền tệ (monetary inflation). Khi chi tiêu vượt thu nhập kéo dài, nền kinh tế tất yếu đối mặt với các đợt điều chỉnh đau đớn."
+  },
+  {
+    "id": 30,
+    "section": "Phần 5: Ray Dalio – How the Economic Machine Works",
+    "sectionShort": "Phần 5",
+    "level": "Vận dụng",
+    "question": "Khi nền kinh tế rơi vào suy giảm nghiêm trọng trong quá trình giảm đòn bẩy, nhà hoạch định chính sách có thể kết hợp những nhóm công cụ nào theo khung phân tích của Ray Dalio, đồng thời cá nhân nên rút ra bài học quản trị tài chính gì?",
+    "options": {
+      "A": "Nhà nước chỉ tăng lãi suất thật cao để ép vỡ nợ hàng loạt; cá nhân nên vay nợ tối đa để đầu cơ tài sản",
+      "B": "Nhà nước kết hợp chính sách tiền tệ (hạ lãi suất, nới lỏng định lượng QE), chính sách tài khóa (chi tiêu công, điều chỉnh thuế) và cải cách cơ cấu tăng năng suất; cá nhân cần sống trong khả năng thu nhập và hiểu tác động của chu kỳ kinh tế",
+      "C": "Nhà nước đóng băng hoàn toàn hệ thống ngân hàng; cá nhân không cần quan tâm đến sự cân bằng giữa thu nhập và chi tiêu",
+      "D": "Nhà nước chỉ dùng cải cách thuế xuất nhập khẩu; cá nhân nên dồn toàn bộ thu nhập vào các khoản vay ngắn hạn"
+    },
+    "answer": "B",
+    "explanation": "Trong khung của Dalio, các công cụ xử lý suy giảm kinh tế gồm chính sách tiền tệ (giảm lãi suất, nới lỏng định lượng quantitative easing), chính sách tài khóa (chi tiêu chính phủ và điều chỉnh thuế) cùng cải cách cơ cấu nhằm nâng cao năng suất. Về định hướng ứng dụng, nhà hoạch định chính sách cần quản lý nợ bền vững và thúc đẩy năng suất, còn mỗi cá nhân nên ưu tiên sống trong phạm vi thu nhập của mình và thấu hiểu cách các chu kỳ kinh tế tác động đến quyết định tài chính."
+  }
+];
+
+    const STORAGE_KEY = "quiz_dau_tu_30_cau_v1";
+    const KEYS = ["A", "B", "C", "D"];
+
+    const defaultState = {
+      mode: "practice",         // "practice" | "exam"
+      viewMode: "single",       // "single" | "all"
+      sectionFilter: "all",
+      levelFilter: "all",
+      statusFilter: "all",
+      searchQuery: "",
+      shuffleQ: false,
+      shuffleOpt: false,
+      currentIndex: 0,
+      practiceAnswers: {},      // { [qId]: "A"|"B"|"C"|"D" } (original key)
+      examAnswers: {},          // { [qId]: "A"|"B"|"C"|"D" } (original key)
+      examSubmitted: false,
+      examElapsedSec: 0,
+      wrongBank: [],            // array of qIds ever answered wrongly until cleared/removed
+      bookmarks: [],            // array of qIds
+      questionOrder: QUESTIONS.map(q => q.id),
+      optionOrders: {}          // { [qId]: ["C","A","D","B"] } (original keys mapped to display A,B,C,D)
+    };
+
+    let state = loadState();
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredCloneSafe(defaultState);
+        const parsed = JSON.parse(raw);
+        const merged = { ...structuredCloneSafe(defaultState), ...parsed };
+        if (!Array.isArray(merged.questionOrder) || merged.questionOrder.length !== QUESTIONS.length) {
+          merged.questionOrder = QUESTIONS.map(q => q.id);
+        }
+        if (!Array.isArray(merged.wrongBank)) merged.wrongBank = [];
+        if (!Array.isArray(merged.bookmarks)) merged.bookmarks = [];
+        if (!merged.practiceAnswers) merged.practiceAnswers = {};
+        if (!merged.examAnswers) merged.examAnswers = {};
+        if (!merged.optionOrders) merged.optionOrders = {};
+        return merged;
+      } catch (e) {
+        return structuredCloneSafe(defaultState);
+      }
+    }
+
+    function structuredCloneSafe(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors (e.g. private browsing restrictions)
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS.find(q => q.id === id);
+    }
+
+    function getActiveAnswers() {
+      return state.mode === "exam" ? state.examAnswers : state.practiceAnswers;
+    }
+
+    function isRevealed(qId) {
+      if (state.mode === "practice") return Boolean(state.practiceAnswers[qId]);
+      return state.examSubmitted;
+    }
+
+    function getDisplayedOptionKeys(qId) {
+      if (!state.shuffleOpt) return KEYS;
+      if (!state.optionOrders[qId] || state.optionOrders[qId].length !== 4) {
+        state.optionOrders[qId] = shuffleArray(KEYS);
+        saveState();
+      }
+      return state.optionOrders[qId];
+    }
+
+    function getDisplayLetterForOriginal(qId, origKey) {
+      const order = getDisplayedOptionKeys(qId);
+      const idx = order.indexOf(origKey);
+      return idx >= 0 ? KEYS[idx] : origKey;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getFilteredQuestions() {
+      const answers = getActiveAnswers();
+      const kw = state.searchQuery.trim().toLowerCase();
+      const ordered = state.shuffleQ
+        ? state.questionOrder.map(id => getQuestionById(id)).filter(Boolean)
+        : QUESTIONS;
+
+      return ordered.filter(q => {
+        if (state.sectionFilter !== "all" && q.section !== state.sectionFilter) return false;
+        if (state.levelFilter !== "all" && q.level !== state.levelFilter) return false;
+
+        if (state.statusFilter === "wrong") {
+          if (!state.wrongBank.includes(q.id)) return false;
+        } else if (state.statusFilter === "unanswered") {
+          if (answers[q.id]) return false;
+        } else if (state.statusFilter === "bookmarked") {
+          if (!state.bookmarks.includes(q.id)) return false;
+        }
+
+        if (kw) {
+          const hay = [
+            q.question,
+            q.section,
+            q.level,
+            q.explanation,
+            ...Object.values(q.options)
+          ].join(" ").toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function levelBadgeClass(level) {
+      if (level === "Nhận biết") return "badge-lv-nb";
+      if (level === "Thông hiểu") return "badge-lv-th";
+      return "badge-lv-vd";
+    }
+
+    function initSectionDropdown() {
+      const sel = document.getElementById("sectionFilter");
+      const sections = [];
+      QUESTIONS.forEach(q => {
+        if (!sections.includes(q.section)) sections.push(q.section);
+      });
+      sections.forEach(sec => {
+        const count = QUESTIONS.filter(q => q.section === sec).length;
+        const opt = document.createElement("option");
+        opt.value = sec;
+        opt.textContent = `${sec} (${count} câu)`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function syncControlsUI() {
+      document.getElementById("modePracticeBtn").classList.toggle("active", state.mode === "practice");
+      document.getElementById("modeExamBtn").classList.toggle("active", state.mode === "exam");
+      document.getElementById("sectionFilter").value = state.sectionFilter;
+      document.getElementById("searchInput").value = state.searchQuery;
+
+      document.querySelectorAll("#levelChips .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.level === state.levelFilter);
+      });
+      document.querySelectorAll("#statusChips .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.status === state.statusFilter);
+      });
+
+      document.getElementById("viewModeBtn").textContent =
+        state.viewMode === "single" ? "Chế độ: Từng câu" : "Chế độ: Tất cả câu";
+      document.getElementById("viewModeBtn").classList.toggle("active", state.viewMode === "all");
+      document.getElementById("shuffleQBtn").classList.toggle("active", state.shuffleQ);
+      document.getElementById("shuffleOptBtn").classList.toggle("active", state.shuffleOpt);
+
+      document.getElementById("examBanner").classList.toggle("visible", state.mode === "exam");
+      document.getElementById("submitExamBtn").style.display = state.examSubmitted ? "none" : "inline-flex";
+      document.getElementById("resultPanel").classList.toggle("visible", state.mode === "exam" && state.examSubmitted);
+
+      document.getElementById("wrongBankCount").textContent = state.wrongBank.length;
+      document.getElementById("bookmarkCount").textContent = state.bookmarks.length;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function manageTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("timerDisplay").textContent = formatTime(state.examElapsedSec || 0);
+      if (state.mode === "exam" && !state.examSubmitted) {
+        timerInterval = setInterval(() => {
+          state.examElapsedSec = (state.examElapsedSec || 0) + 1;
+          document.getElementById("timerDisplay").textContent = formatTime(state.examElapsedSec);
+          if (state.examElapsedSec % 5 === 0) saveState();
+        }, 1000);
+      }
+    }
+
+    function buildBreakdownTable(questionsSubset, answers) {
+      const groupStats = (keyFn, orderedKeys) => {
+        return orderedKeys.map(k => {
+          const qs = questionsSubset.filter(q => keyFn(q) === k);
+          if (!qs.length) return null;
+          let answered = 0, correct = 0, wrong = 0;
+          qs.forEach(q => {
+            const ans = answers[q.id];
+            if (ans) {
+              answered++;
+              if (ans === q.answer) correct++;
+              else wrong++;
+            }
+          });
+          const pct = answered ? Math.round((correct / answered) * 100) : 0;
+          const totalPct = Math.round((correct / qs.length) * 100);
+          return { label: k, total: qs.length, answered, correct, wrong, pct, totalPct };
+        }).filter(Boolean);
+      };
+
+      const sections = [...new Set(QUESTIONS.map(q => q.section))];
+      const levels = ["Nhận biết", "Thông hiểu", "Vận dụng"];
+
+      const secRows = groupStats(q => q.section, sections);
+      const lvRows = groupStats(q => q.level, levels);
+
+      const renderRows = rows => rows.map(r => `
+        <tr>
+          <td>${escapeHtml(r.label)}</td>
+          <td class="num">${r.total}</td>
+          <td class="num">${r.answered}</td>
+          <td class="num" style="color:var(--correct);font-weight:600;">${r.correct}</td>
+          <td class="num" style="color:var(--wrong);font-weight:600;">${r.wrong}</td>
+          <td class="num"><strong>${r.totalPct}%</strong> <span style="color:var(--text-muted);font-size:12px;">(${r.pct}% câu đã làm)</span></td>
+        </tr>
+      `).join("");
+
+      return `
+        <h3 style="font-size:14px;font-weight:700;margin:8px 0 6px;">Theo chuyên đề</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chuyên đề</th>
+                <th class="num">Tổng</th>
+                <th class="num">Đã làm</th>
+                <th class="num">Đúng</th>
+                <th class="num">Sai</th>
+                <th class="num">Đạt / Tổng</th>
+              </tr>
+            </thead>
+            <tbody>${renderRows(secRows)}</tbody>
+          </table>
+        </div>
+        <h3 style="font-size:14px;font-weight:700;margin:14px 0 6px;">Theo mức độ tư duy</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mức độ</th>
+                <th class="num">Tổng</th>
+                <th class="num">Đã làm</th>
+                <th class="num">Đúng</th>
+                <th class="num">Sai</th>
+                <th class="num">Đạt / Tổng</th>
+              </tr>
+            </thead>
+            <tbody>${renderRows(lvRows)}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateStats(filtered) {
+      const answers = getActiveAnswers();
+      const total = filtered.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      filtered.forEach(q => {
+        const a = answers[q.id];
+        if (a) {
+          answered++;
+          if (state.mode === "practice" || state.examSubmitted) {
+            if (a === q.answer) correct++;
+            else wrong++;
+          }
+        }
+      });
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statAnswered").textContent = `${answered}/${total}`;
+      document.getElementById("statCorrect").textContent =
+        (state.mode === "exam" && !state.examSubmitted) ? "–" : correct;
+      document.getElementById("statWrong").textContent =
+        (state.mode === "exam" && !state.examSubmitted) ? "–" : wrong;
+
+      const accuracy = (state.mode === "exam" && !state.examSubmitted)
+        ? "–"
+        : (answered > 0 ? `${Math.round((correct / answered) * 100)}%` : "0%");
+      document.getElementById("statAccuracy").textContent = accuracy;
+
+      const pct = total > 0 ? (answered / total) * 100 : 0;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      if (state.mode === "exam" && state.examSubmitted) {
+        let allCorrect = 0;
+        QUESTIONS.forEach(q => {
+          if (state.examAnswers[q.id] === q.answer) allCorrect++;
+        });
+        const totalQ = QUESTIONS.length;
+        const pctAll = Math.round((allCorrect / totalQ) * 100);
+        document.getElementById("resultScoreText").textContent =
+          `${allCorrect} / ${totalQ} câu đúng (${pctAll}%) · Thời gian: ${formatTime(state.examElapsedSec || 0)}`;
+        document.getElementById("resultBreakdown").innerHTML = buildBreakdownTable(QUESTIONS, state.examAnswers);
+      }
+    }
+
+    function renderQuestionCard(q, idxInFiltered) {
+      const answers = getActiveAnswers();
+      const userAns = answers[q.id];
+      const revealed = isRevealed(q.id);
+      const isBookmarked = state.bookmarks.includes(q.id);
+      const inWrongBank = state.wrongBank.includes(q.id);
+      const optOrder = getDisplayedOptionKeys(q.id);
+
+      let cardStateClass = "";
+      if (revealed && userAns) {
+        cardStateClass = userAns === q.answer ? "is-correct" : "is-wrong";
+      } else if (revealed && !userAns && state.mode === "exam") {
+        cardStateClass = "is-wrong";
+      }
+
+      const optionsHtml = optOrder.map((origKey, displayIdx) => {
+        const displayLetter = KEYS[displayIdx];
+        let cls = "";
+        if (revealed) {
+          if (origKey === q.answer) cls = "correct";
+          else if (origKey === userAns && origKey !== q.answer) cls = "wrong";
+        } else if (origKey === userAns) {
+          cls = "selected";
+        }
+        const disabledAttr = (state.mode === "exam" && state.examSubmitted) ? "disabled" : "";
+        return `
+          <button type="button" class="option-btn ${cls}" data-qid="${q.id}" data-orig-key="${origKey}" ${disabledAttr}>
+            <span class="opt-key">${displayLetter}</span>
+            <span class="opt-label">${escapeHtml(q.options[origKey])}</span>
+          </button>
+        `;
+      }).join("");
+
+      let explanationHtml = "";
+      if (revealed) {
+        const correctDisplayLetter = getDisplayLetterForOriginal(q.id, q.answer);
+        const isCorrect = userAns === q.answer;
+        const titleText = !userAns
+          ? `Chưa chọn đáp án · Đáp án đúng: ${correctDisplayLetter}`
+          : isCorrect
+            ? `Chính xác! Đáp án đúng: ${correctDisplayLetter}`
+            : `Chưa đúng · Đáp án đúng: ${correctDisplayLetter}`;
+        explanationHtml = `
+          <div class="explanation-box ${isCorrect ? "" : "is-wrong"}">
+            <div class="explanation-title ${isCorrect ? "ok" : "err"}">${titleText}</div>
+            <div><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card ${cardStateClass}" id="qcard-${q.id}">
+          <div class="q-header">
+            <div class="q-meta">
+              <span class="q-number">Câu ${q.id}</span>
+              <span class="badge badge-section">${escapeHtml(q.sectionShort)}</span>
+              <span class="badge ${levelBadgeClass(q.level)}">${escapeHtml(q.level)}</span>
+              ${inWrongBank ? `<span class="badge badge-wrong-flag">Từng sai</span>` : ""}
+            </div>
+            <button type="button" class="bookmark-btn ${isBookmarked ? "active" : ""}" data-bookmark-id="${q.id}">
+              ${isBookmarked ? "★ Đã đánh dấu" : "☆ Đánh dấu"}
+            </button>
+          </div>
+          <div class="q-text">${escapeHtml(q.question)}</div>
+          <div class="options-list">${optionsHtml}</div>
+          ${explanationHtml}
+        </article>
+      `;
+    }
+
+    function renderSidebar(filtered) {
+      const grid = document.getElementById("navGrid");
+      const answers = getActiveAnswers();
+      document.getElementById("sidebarCount").textContent = `${filtered.length} câu`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;font-size:12.5px;color:var(--text-muted);text-align:center;padding:8px 0;">Không có câu phù hợp</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((q, idx) => {
+        const a = answers[q.id];
+        const revealed = isRevealed(q.id);
+        let cls = "";
+        if (a) {
+          if (revealed) cls = a === q.answer ? "correct" : "wrong";
+          else cls = "selected";
+        } else if (revealed && state.mode === "exam") {
+          cls = "wrong";
+        }
+        if (state.bookmarks.includes(q.id)) cls += " bookmarked";
+        if (state.viewMode === "single" && idx === state.currentIndex) cls += " current";
+        return `<button type="button" class="nav-dot ${cls}" data-jump-idx="${idx}" title="Câu ${q.id} (${q.level})">${q.id}</button>`;
+      }).join("");
+    }
+
+    function render() {
+      syncControlsUI();
+      const filtered = getFilteredQuestions();
+      updateStats(filtered);
+      renderSidebar(filtered);
+
+      const container = document.getElementById("questionsContainer");
+      const singleNav = document.getElementById("singleNav");
+      const kbdHint = document.getElementById("kbdHint");
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>Không tìm thấy câu hỏi nào khớp với bộ lọc hiện tại.</p>
+            <button type="button" class="btn btn-primary" id="emptyResetBtn">Xóa bộ lọc</button>
+          </div>
+        `;
+        singleNav.style.display = "none";
+        kbdHint.style.display = "none";
+        const btn = document.getElementById("emptyResetBtn");
+        if (btn) btn.addEventListener("click", resetFilters);
+        return;
+      }
+
+      if (state.currentIndex >= filtered.length) state.currentIndex = filtered.length - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      if (state.viewMode === "single") {
+        const currentQ = filtered[state.currentIndex];
+        container.innerHTML = renderQuestionCard(currentQ, state.currentIndex);
+        singleNav.style.display = "flex";
+        kbdHint.style.display = "block";
+        document.getElementById("prevBtn").disabled = state.currentIndex === 0;
+        document.getElementById("nextBtn").disabled = state.currentIndex === filtered.length - 1;
+        document.getElementById("singleCounter").textContent =
+          `Vị trí ${state.currentIndex + 1} / ${filtered.length} (Câu gốc số ${currentQ.id})`;
+      } else {
+        container.innerHTML = filtered.map((q, idx) => renderQuestionCard(q, idx)).join("");
+        singleNav.style.display = "none";
+        kbdHint.style.display = "none";
+      }
+    }
+
+    function handleAnswerClick(qId, origKey) {
+      const q = getQuestionById(qId);
+      if (!q) return;
+
+      if (state.mode === "exam") {
+        if (state.examSubmitted) return;
+        state.examAnswers[qId] = origKey;
+      } else {
+        state.practiceAnswers[qId] = origKey;
+        if (origKey !== q.answer) {
+          if (!state.wrongBank.includes(qId)) state.wrongBank.push(qId);
+        }
+      }
+      saveState();
+      render();
+    }
+
+    function toggleBookmark(qId) {
+      const idx = state.bookmarks.indexOf(qId);
+      if (idx >= 0) state.bookmarks.splice(idx, 1);
+      else state.bookmarks.push(qId);
+      saveState();
+      render();
+    }
+
+    function resetFilters() {
+      state.sectionFilter = "all";
+      state.levelFilter = "all";
+      state.statusFilter = "all";
+      state.searchQuery = "";
+      state.currentIndex = 0;
+      saveState();
+      render();
+    }
+
+    function submitExam() {
+      const unanswered = QUESTIONS.filter(q => !state.examAnswers[q.id]).length;
+      if (unanswered > 0) {
+        const ok = confirm(`Bạn còn ${unanswered} câu chưa trả lời. Vẫn nộp bài ngay bây giờ?`);
+        if (!ok) return;
+      }
+      state.examSubmitted = true;
+      QUESTIONS.forEach(q => {
+        const ans = state.examAnswers[q.id];
+        if (ans && ans !== q.answer && !state.wrongBank.includes(q.id)) {
+          state.wrongBank.push(q.id);
+        }
+      });
+      manageTimer();
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã nộp bài kiểm tra!");
+    }
+
+    function startNewExam() {
+      const hasProgress = Object.keys(state.examAnswers).length > 0 && !state.examSubmitted;
+      if (hasProgress && !confirm("Bắt đầu bài kiểm tra mới sẽ xóa đáp án đang làm trong chế độ Kiểm tra. Tiếp tục?")) {
+        return;
+      }
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.examElapsedSec = 0;
+      state.currentIndex = 0;
+      if (state.shuffleOpt) {
+        state.optionOrders = {};
+        QUESTIONS.forEach(q => { state.optionOrders[q.id] = shuffleArray(KEYS); });
+      }
+      manageTimer();
+      saveState();
+      render();
+      showToast("Đã tạo bài kiểm tra mới");
+    }
+
+    // Event bindings
+    document.getElementById("modePracticeBtn").addEventListener("click", () => {
+      if (state.mode === "practice") return;
+      state.mode = "practice";
+      manageTimer();
+      saveState();
+      render();
+    });
+
+    document.getElementById("modeExamBtn").addEventListener("click", () => {
+      if (state.mode === "exam") return;
+      state.mode = "exam";
+      manageTimer();
+      saveState();
+      render();
+    });
+
+    document.getElementById("sectionFilter").addEventListener("change", e => {
+      state.sectionFilter = e.target.value;
+      state.currentIndex = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.searchQuery = e.target.value;
+      state.currentIndex = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("levelChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.levelFilter = btn.dataset.level;
+      state.currentIndex = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("statusChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.statusFilter = btn.dataset.status;
+      state.currentIndex = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+
+    document.getElementById("viewModeBtn").addEventListener("click", () => {
+      state.viewMode = state.viewMode === "single" ? "all" : "single";
+      saveState();
+      render();
+    });
+
+    document.getElementById("shuffleQBtn").addEventListener("click", () => {
+      state.shuffleQ = !state.shuffleQ;
+      if (state.shuffleQ) {
+        state.questionOrder = shuffleArray(QUESTIONS.map(q => q.id));
+        showToast("Đã đảo thứ tự câu hỏi");
+      } else {
+        state.questionOrder = QUESTIONS.map(q => q.id);
+        showToast("Đã trả về thứ tự gốc 1–30");
+      }
+      state.currentIndex = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("shuffleOptBtn").addEventListener("click", () => {
+      state.shuffleOpt = !state.shuffleOpt;
+      if (state.shuffleOpt) {
+        state.optionOrders = {};
+        QUESTIONS.forEach(q => { state.optionOrders[q.id] = shuffleArray(KEYS); });
+        showToast("Đã đảo thứ tự đáp án A/B/C/D");
+      } else {
+        state.optionOrders = {};
+        showToast("Đã trả đáp án về thứ tự gốc");
+      }
+      saveState();
+      render();
+    });
+
+    document.getElementById("questionsContainer").addEventListener("click", e => {
+      const optBtn = e.target.closest(".option-btn");
+      if (optBtn) {
+        handleAnswerClick(Number(optBtn.dataset.qid), optBtn.dataset.origKey);
+        return;
+      }
+      const bmBtn = e.target.closest(".bookmark-btn");
+      if (bmBtn) {
+        toggleBookmark(Number(bmBtn.dataset.bookmarkId));
+      }
+    });
+
+    document.getElementById("navGrid").addEventListener("click", e => {
+      const dot = e.target.closest(".nav-dot");
+      if (!dot) return;
+      const idx = Number(dot.dataset.jumpIdx);
+      const filtered = getFilteredQuestions();
+      if (state.viewMode === "single") {
+        state.currentIndex = idx;
+        saveState();
+        render();
+        window.scrollTo({ top: 120, behavior: "smooth" });
+      } else {
+        const q = filtered[idx];
+        if (q) {
+          const el = document.getElementById(`qcard-${q.id}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const filtered = getFilteredQuestions();
+      if (state.currentIndex < filtered.length - 1) {
+        state.currentIndex++;
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("submitExamBtn").addEventListener("click", submitExam);
+    document.getElementById("examRestartBtn").addEventListener("click", startNewExam);
+    document.getElementById("retakeExamBtn").addEventListener("click", startNewExam);
+    document.getElementById("reviewWrongBtn").addEventListener("click", () => {
+      state.sectionFilter = "all";
+      state.levelFilter = "all";
+      state.statusFilter = "wrong";
+      state.searchQuery = "";
+      state.currentIndex = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("clearWrongBtn").addEventListener("click", () => {
+      if (!state.wrongBank.length) {
+        showToast("Danh sách câu sai đang trống");
+        return;
+      }
+      if (confirm(`Xóa toàn bộ ${state.wrongBank.length} câu khỏi danh sách "Câu làm sai"?`)) {
+        state.wrongBank = [];
+        if (state.statusFilter === "wrong") state.statusFilter = "all";
+        saveState();
+        render();
+        showToast("Đã xóa danh sách câu sai");
+      }
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (!confirm("Đặt lại toàn bộ tiến độ Luyện tập, Kiểm tra, câu sai và đánh dấu?")) return;
+      state = structuredCloneSafe(defaultState);
+      manageTimer();
+      saveState();
+      render();
+      showToast("Đã đặt lại toàn bộ tiến độ");
+    });
+
+    // Stats Modal
+    const statsModal = document.getElementById("statsModal");
+    document.getElementById("openStatsBtn").addEventListener("click", () => {
+      const answers = getActiveAnswers();
+      const body = document.getElementById("statsModalBody");
+      const modeLabel = state.mode === "exam"
+        ? (state.examSubmitted ? "Chế độ Kiểm tra (đã nộp)" : "Chế độ Kiểm tra (chưa nộp – đang thống kê số câu đã chọn)")
+        : "Chế độ Luyện tập";
+      body.innerHTML = `
+        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:8px;"><strong>Nguồn dữ liệu:</strong> ${modeLabel} · Tổng câu từng làm sai (lưu bền): <strong>${state.wrongBank.length}</strong> câu · Đã đánh dấu: <strong>${state.bookmarks.length}</strong> câu.</p>
+        ${buildBreakdownTable(QUESTIONS, answers)}
+      `;
+      statsModal.classList.add("open");
+    });
+    document.getElementById("closeStatsBtn").addEventListener("click", () => statsModal.classList.remove("open"));
+    statsModal.addEventListener("click", e => {
+      if (e.target === statsModal) statsModal.classList.remove("open");
+    });
+
+    // Keyboard shortcuts for single view
+    document.addEventListener("keydown", e => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+      if (statsModal.classList.contains("open")) {
+        if (e.key === "Escape") statsModal.classList.remove("open");
+        return;
+      }
+      if (state.viewMode !== "single") return;
+      const filtered = getFilteredQuestions();
+      if (!filtered.length) return;
+      const q = filtered[state.currentIndex];
+      const upper = e.key.toUpperCase();
+
+      if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        render();
+      } else if (e.key === "ArrowRight" && state.currentIndex < filtered.length - 1) {
+        state.currentIndex++;
+        saveState();
+        render();
+      } else if (upper === "M") {
+        toggleBookmark(q.id);
+      } else if (["A", "B", "C", "D"].includes(upper)) {
+        const displayIdx = KEYS.indexOf(upper);
+        const origKey = getDisplayedOptionKeys(q.id)[displayIdx];
+        if (origKey) handleAnswerClick(q.id, origKey);
+      } else if (["1", "2", "3", "4"].includes(e.key)) {
+        const displayIdx = Number(e.key) - 1;
+        const origKey = getDisplayedOptionKeys(q.id)[displayIdx];
+        if (origKey) handleAnswerClick(q.id, origKey);
+      }
+    });
+
+    // Boot
+    initSectionDropdown();
+    render();
+    manageTimer();
+  </script>
+</body>
+</html>
